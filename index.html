@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Minimal Dose Routine</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #111827; --muted: #6b7280;
+    --line: #e5e7eb; --accent: #2563eb; --accent-soft: #dbeafe; --done: #16a34a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f17; --card: #151b27; --text: #f3f4f6; --muted: #9ca3af;
+      --line: #263042; --accent: #60a5fa; --accent-soft: #1e3a5f; --done: #4ade80;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: 48px;
+  }
+  header { padding: 20px 16px 8px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 2px; }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
+  .tabs {
+    display: flex; gap: 8px; max-width: 640px; margin: 12px auto 0; padding: 0 16px;
+    position: sticky; top: 0; background: var(--bg); padding-top: 8px; padding-bottom: 8px; z-index: 2;
+  }
+  .tab {
+    flex: 1; padding: 12px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  section[hidden] { display: none; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 8px 0 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; margin-bottom: 12px;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 2px; }
+  .time { color: var(--muted); font-size: .8rem; margin-bottom: 8px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+  .tempo {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 6px; padding: 1px 8px; font-size: .82rem; font-weight: 600;
+  }
+  .sets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .set {
+    min-width: 52px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: transparent; color: var(--text); font-size: .9rem; cursor: pointer;
+  }
+  .set[aria-pressed="true"] { background: var(--done); border-color: var(--done); color: #fff; }
+  .reset {
+    display: block; width: 100%; margin: 4px 0 16px; padding: 12px; border-radius: 10px;
+    border: 1px dashed var(--line); background: transparent; color: var(--muted); font-size: .95rem; cursor: pointer;
+  }
+  .rules h2 { font-size: 1.05rem; margin: 0 0 6px; }
+  .note { color: var(--muted); font-size: .8rem; margin: 18px 0 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Minimal Dose Routine</h1>
+  <p class="sub">3 days a week, about 27 minutes each. Rotate A/B/A one week, then B/A/B the next.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-a" aria-selected="true" aria-controls="day-a">Day A</button>
+  <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="day-b">Day B</button>
+  <button class="tab" role="tab" id="tab-r" aria-selected="false" aria-controls="day-r">Rules</button>
+</div>
+
+<main>
+
+<!-- DAY A -->
+<section id="day-a" role="tabpanel">
+  <p class="meta">Squat, push and pull superset, calves.</p>
+
+  <div class="card">
+    <h2>0. Warm up</h2>
+    <div class="time">about 3 min</div>
+    <ul>
+      <li>1 minute of light movement: brisk walking, arm circles, a few bodyweight squats.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-id="a-squat">
+    <h2>1. Squat, full depth</h2>
+    <div class="time">about 10 min</div>
+    <span class="tempo">3 s down / 1 s pause / fast up</span>
+    <ul>
+      <li>Warm-up: empty bar x 8, then about 60% x 5.</li>
+      <li>Working sets: 3 x 5-8 reps, rest 90 s.</li>
+      <li>Stop 1-2 reps before failure.</li>
+      <li>Hit 8 reps on every set: add the smallest weight next time.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <div class="card" data-id="a-super">
+    <h2>2. Superset: dips + rows</h2>
+    <div class="time">about 11 min</div>
+    <span class="tempo">dips 2-3 s down / rows 2 s down</span>
+    <ul>
+      <li>One light feeder set first: 5-6 easy dips (or push-ups) and a few light rows.</li>
+      <li>Dips 6-10 reps. Stop before the deepest stretch.</li>
+      <li>Rest 45 s, then rows 8-12 reps.</li>
+      <li>Rest 75 s after each round. 3 rounds.</li>
+      <li>Last row set can go to 0-1 reps in reserve.</li>
+      <li>Progress: add reps first, then weight.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <div class="card" data-id="a-calf">
+    <h2>3. Calf raises</h2>
+    <div class="time">about 5 min</div>
+    <span class="tempo">3 s down / 1 s stretch pause</span>
+    <ul>
+      <li>3 x 8-12, rest 60 s.</li>
+      <li>1-2 reps in reserve on sets 1-2, 0-1 on set 3.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <button class="reset" data-reset="a">Reset Day A checkboxes</button>
+</section>
+
+<!-- DAY B -->
+<section id="day-b" role="tabpanel" hidden>
+  <p class="meta">Hinge, pull and press superset, leg raises.</p>
+
+  <div class="card">
+    <h2>0. Warm up</h2>
+    <div class="time">about 3 min</div>
+    <ul>
+      <li>1 minute of light movement: brisk walking, arm circles, a few hip hinges with no weight.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-id="b-rdl">
+    <h2>1. Romanian deadlift</h2>
+    <div class="time">about 10 min</div>
+    <span class="tempo">3 s down / 1 s pause / fast up</span>
+    <ul>
+      <li>Warm-up: empty bar x 8, then about 60% x 5.</li>
+      <li>Working sets: 3 x 5-8 reps, rest 90 s.</li>
+      <li>Double-overhand grip, no straps. Neutral back, hips back.</li>
+      <li>If grip fails: mixed grip on the last set only.</li>
+      <li>Stop 1-2 reps before failure.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <div class="card" data-id="b-super">
+    <h2>2. Superset: chin-ups + overhead press</h2>
+    <div class="time">about 11 min</div>
+    <span class="tempo">chin-ups 2-3 s down / press 2 s down</span>
+    <ul>
+      <li>One light feeder set first: a short hang or 2-3 easy chin-ups, and 5-6 light presses.</li>
+      <li>Chin-ups 6-10 reps to a full hang.</li>
+      <li>Rest 45 s, then overhead press 6-10 reps.</li>
+      <li>Rest 75 s after each round. 3 rounds.</li>
+      <li>No max attempts. Progress: add reps first, then weight.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <div class="card" data-id="b-legs">
+    <h2>3. Leg raises</h2>
+    <div class="time">about 4 min</div>
+    <span class="tempo">slow, no swinging</span>
+    <ul>
+      <li>3 x 8-12, rest 60 s.</li>
+      <li>Bend your knees if your lower back arches.</li>
+      <li>If grip fails first: captain's chair or lying on the floor.</li>
+    </ul>
+    <div class="sets"></div>
+  </div>
+
+  <button class="reset" data-reset="b">Reset Day B checkboxes</button>
+</section>
+
+<!-- RULES -->
+<section id="day-r" role="tabpanel" hidden>
+  <div class="card rules">
+    <h2>Every session</h2>
+    <ul>
+      <li>Stop each set 1-2 reps short of failure.</li>
+      <li>Warm up with 2 light sets of the first lift.</li>
+      <li>Write down weights and reps so you know when to add load.</li>
+    </ul>
+  </div>
+
+  <div class="card rules">
+    <h2>Progression</h2>
+    <ul>
+      <li>Keep the same weight until you hit the top of the rep range on every set with strict tempo.</li>
+      <li>Then add the smallest available weight and go back to the bottom of the range.</li>
+      <li>Dips and chin-ups: add reps first, then weight.</li>
+      <li>Tendons adapt more slowly than muscle, so avoid big jumps.</li>
+    </ul>
+  </div>
+
+  <div class="card rules">
+    <h2>Safety</h2>
+    <ul>
+      <li>Sharp or worsening pain, or pain that is worse the next day: swap the exercise (for example push-ups instead of dips).</li>
+      <li>No max attempts.</li>
+      <li>If a session runs long, shorten the rest after the big lifts to 75 s.</li>
+    </ul>
+  </div>
+
+  <div class="card rules">
+    <h2>Weekly totals (average)</h2>
+    <ul>
+      <li>Push and pull: 9 sets each.</li>
+      <li>Squat and RDL: 4.5 sets each.</li>
+      <li>Calves: about 4.5 sets. Leg raises: about 4.5 sets.</li>
+    </ul>
+  </div>
+
+  <div class="card rules">
+    <h2>Optional add-ons</h2>
+    <ul>
+      <li>Farmer's carries: 3 trips of 30-40 m at the end of Day A, if you want direct grip and trunk work.</li>
+      <li>A 4th set on the squat and RDL if you have spare time.</li>
+    </ul>
+  </div>
+
+  <p class="note">Time estimates are approximate and untested. Set counts are a starting point: adjust after 8-12 weeks based on what keeps progressing. This is not medical advice.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var KEY = "minimal-dose-routine-v1";
+  var state = {};
+
+  function load() {
+    try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Number of set buttons per card
+  var counts = { "a-squat": 3, "a-super": 3, "a-calf": 3, "b-rdl": 3, "b-super": 3, "b-legs": 3 };
+  var label = { "a-super": "Round", "b-super": "Round" };
+
+  function build() {
+    document.querySelectorAll(".card[data-id]").forEach(function (card) {
+      var id = card.getAttribute("data-id");
+      var box = card.querySelector(".sets");
+      var word = label[id] || "Set";
+      for (var i = 1; i <= counts[id]; i++) {
+        var b = document.createElement("button");
+        var key = id + ":" + i;
+        b.className = "set";
+        b.textContent = word + " " + i;
+        b.setAttribute("aria-pressed", state[key] ? "true" : "false");
+        b.addEventListener("click", (function (btn, k) {
+          return function () {
+            state[k] = !state[k];
+            btn.setAttribute("aria-pressed", state[k] ? "true" : "false");
+            save();
+          };
+        })(b, key));
+        box.appendChild(b);
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-reset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var prefix = btn.getAttribute("data-reset") + "-";
+      Object.keys(state).forEach(function (k) { if (k.indexOf(prefix) === 0) delete state[k]; });
+      save();
+      document.querySelectorAll('.card[data-id^="' + prefix + '"] .set').forEach(function (s) {
+        s.setAttribute("aria-pressed", "false");
+      });
+    });
+  });
+
+  var tabs = document.querySelectorAll(".tab");
+  var panels = { "tab-a": "day-a", "tab-b": "day-b", "tab-r": "day-r" };
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(panels[x.id]).hidden = !on;
+      });
+      window.scrollTo(0, 0);
+    });
+  });
+
+  load();
+  build();
+})();
+</script>
+</body>
+</html>
